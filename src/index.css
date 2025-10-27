@@ -1,0 +1,199 @@
+/* Global Reset and Variables */
+:root {
+  --primary-color: #4caf50; /* Green for income/main accents */
+  --expense-color: #f44336; /* Red for expenses */
+  --income-color: #2196f3; /* Blue for income */
+  --text-dark: #333;
+  --background-light: #f7f7f7;
+  --border-light: #ddd;
+  --font-family: "Arial", sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Main Container */
+.money-manager-container {
+  width: 100%;
+  max-width: 600px;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+h1 {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 15px 20px;
+  margin: 0;
+  text-align: center;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Balance Section */
+.balance {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.balance h2 {
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.total-amount {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--text-dark);
+}
+
+/* Form Styling */
+.form-container {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.form-container h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+button.add-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+button.add-btn:hover {
+  background-color: #43a047;
+}
+
+/* Transaction List */
+.transactions-list {
+  padding: 0 20px 20px 20px;
+}
+
+.transactions-list h3 {
+  color: var(--text-dark);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 5px;
+  margin-top: 0;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.transaction-item:hover {
+  transform: translateY(-2px);
+}
+
+.transaction-item.expense {
+  border-right: 5px solid var(--expense-color);
+}
+
+.transaction-item.income {
+  border-right: 5px solid var(--income-color);
+}
+
+.transaction-info {
+  flex-grow: 1;
+}
+
+.transaction-info .desc {
+  font-weight: bold;
+}
+
+.transaction-info .date {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.transaction-item .amount {
+  font-weight: bold;
+  padding-right: 15px;
+}
+
+.transaction-item .amount.expense-text {
+  color: var(--expense-color);
+}
+
+.transaction-item .amount.income-text {
+  color: var(--income-color);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 5px;
+  transition: color 0.3s;
+}
+
+.delete-btn:hover {
+  color: var(--expense-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 650px) {
+  .money-manager-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #root {
+    padding: 0;
+  }
+}
